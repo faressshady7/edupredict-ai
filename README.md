@@ -1,42 +1,44 @@
-# Predicting Student Performance Using Machine Learning
+# EduPredict AI
 
-A machine learning approach to analyze, predict, and gain actionable insights into student academic performance based on demographic, socioeconomic, and educational background factors.
+Predicting students' math scores with machine learning, and finding which factors go with higher results.
 
----
+## Results
 
-##  Project Overview
+Three regression models were trained on 80% of the data and tested on the other 20%.
 
-Educational institutions often seek ways to identify students who may need additional support early in their academic journey. This project leverages machine learning regression techniques to predict student performance in core subjects (**Math**, **Reading**, and **Writing**) based on several non-academic attributes.
+| Model | R² | MAE (scaled) | RMSE (scaled) |
+|---|---|---|---|
+| **XGBoost** | **0.863** | **0.223** | **0.288** |
+| Decision Tree | 0.843 | 0.250 | 0.309 |
+| Random Forest | 0.830 | 0.253 | 0.322 |
 
-By systematically evaluating multiple regression algorithms, this project aims to identify the most accurate modeling approach while providing clear insights into which demographic and socioeconomic factors most strongly influence student achievement.
+XGBoost performed best and explained about 86% of the variation in math scores.
 
----
+The models use reading and writing scores as inputs. These are closely related to math scores, so they account for much of the accuracy.
 
-##  Dataset Overview
+## What the data shows
 
-The model is built on the **Students Performance in Exams** dataset (`StudentsPerformance.csv`), consisting of **1,000 records** and **8 attributes**:
+- Students who completed the test preparation course had a higher median math score.
+- Median math scores were higher for students whose parents had a bachelor's or master's degree.
+- Math, reading and writing scores are strongly correlated with each other.
 
-### Features
-* **Categorical Features (5)**:
-  * `gender`: Female / Male
-  * `race/ethnicity`: Group A, B, C, D, E
-  * `parental level of education`: Some High School, High School, Some College, Associate's Degree, Bachelor's Degree, Master's Degree
-  * `lunch`: Standard / Free or Reduced
-  * `test preparation course`: None / Completed
-* **Numerical / Target Variables (3)**:
-  * `math score`: Student score in Mathematics (0–100)
-  * `reading score`: Student score in Reading (17–100)
-  * `writing score`: Student score in Writing (10–100)
+## Data
 
----
+The Students Performance in Exams dataset: 1,000 students and 8 columns, with no missing values. It covers gender, race/ethnicity group, parental education, lunch type, test preparation, and math, reading and writing scores.
 
-##  Technologies & Tools
+## Method
 
-* **Programming Language**: Python 3.x
-* **Data Processing & Analysis**: `pandas`, `numpy`
-* **Data Visualization**: `matplotlib`, `seaborn`
-* **Machine Learning & Pipeline**: `scikit-learn`, `XGBoost`
+1. Explored the data with charts of score distributions and group differences
+2. Converted text columns to numbers with one-hot encoding
+3. Scaled the numeric columns with RobustScaler, which is less affected by outliers
+4. Trained and compared the three models on R², MAE and RMSE
 
----
+## Tools
 
-##  Project Architecture & Pipeline
+Python, pandas, NumPy, scikit-learn, XGBoost, Matplotlib, Seaborn
+
+## Files
+
+- `project.ipynb`: the full notebook with code, charts and results
+
+To run it, place `StudentsPerformance.csv` in the same folder. The dataset is not included in this repository.
